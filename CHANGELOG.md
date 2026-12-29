@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.17.0](https://github.com/Anyesh/wardrowbe/compare/wardrowbe-v1.16.0...wardrowbe-v1.17.0) (2026-12-29)
+
+
+### ✨ Features
+
+* **i18n:** add Spanish (es) locale ([#316](https://github.com/Anyesh/wardrowbe/issues/316)) ([8e03fd9](https://github.com/Anyesh/wardrowbe/commit/8e03fd91690123708930dc261cbafd0528f0ce0f))
+* per-endpoint API keys and optional vision/text models for AI endpoints ([#355](https://github.com/Anyesh/wardrowbe/issues/355)) ([6256ee7](https://github.com/Anyesh/wardrowbe/commit/6256ee72f1fce90165087bb86dc3ff5188fbf326))
+
+
+### 🐛 Bug Fixes
+
+* **i18n:** add missing Spanish strings for AI endpoint settings ([#446](https://github.com/Anyesh/wardrowbe/issues/446)) ([a846355](https://github.com/Anyesh/wardrowbe/commit/a8463559f7d8e23ae20710dc314d01258ec1c1a7))
+* show long item names in full in the item dialog and on two lines in the wardrobe ([#444](https://github.com/Anyesh/wardrowbe/issues/444)) ([68300ba](https://github.com/Anyesh/wardrowbe/commit/68300ba2ce16d5d3950ddb3be0d2138db344319e))
+
 ## [1.16.0](https://github.com/Anyesh/wardrowbe/compare/wardrowbe-v1.15.0...wardrowbe-v1.16.0) (2026-12-26)
 
 
