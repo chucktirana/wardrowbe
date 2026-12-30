@@ -1,0 +1,18 @@
+# Local additions on top of docker-compose.yml (picked up automatically by `docker compose`).
+services:
+  # Single-user auto sign-in for the home network. See Caddyfile.gateway.
+  gateway:
+    image: caddy:2-alpine
+    container_name: wardrobe-gateway
+    environment:
+      FORWARD_AUTH_SECRET: ${FORWARD_AUTH_SECRET:?set FORWARD_AUTH_SECRET in .env}
+      GATEWAY_USER: ${GATEWAY_USER:-charley}
+      GATEWAY_EMAIL: ${GATEWAY_EMAIL:-dev@wardrobe.local}
+      GATEWAY_NAME: ${GATEWAY_NAME:-Charley}
+    ports:
+      - "${GATEWAY_PORT:-3000}:3000"
+    volumes:
+      - ./Caddyfile.gateway:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - frontend
+    restart: unless-stopped

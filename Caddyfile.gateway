@@ -1,0 +1,20 @@
+# Home gateway: signs every visitor in as the one household user, so nobody types a login.
+# Anyone who can reach this port IS that user. Keep it to the home network / tailnet.
+{
+	auto_https off
+	admin off
+}
+
+:3000 {
+	route {
+		# Drop anything the browser sent, then set the identity and the shared secret ourselves.
+		request_header -Remote-*
+		request_header -X-Forward-Auth-Secret
+		request_header Remote-User {$GATEWAY_USER}
+		request_header Remote-Email {$GATEWAY_EMAIL}
+		request_header Remote-Name {$GATEWAY_NAME}
+		reverse_proxy frontend:3000 {
+			header_up X-Forward-Auth-Secret {$FORWARD_AUTH_SECRET}
+		}
+	}
+}
